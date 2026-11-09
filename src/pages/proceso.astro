@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+
+const faqs = [
+  {
+    q: "¿Tiene un precio cerrado?",
+    a: "No. El presupuesto depende de la pieza: el tamaño, el modelo y el acabado. Se consulta por WhatsApp.",
+  },
+  {
+    q: "¿Enviáis a toda España?",
+    a: "Sí. La forma de envío depende del tamaño y se concreta al revisar la pieza.",
+  },
+  {
+    q: "¿Hace falta un archivo 3D?",
+    a: "Ayuda tenerlo, y no es obligatorio para empezar a hablar. También se puede partir de una idea.",
+  },
+  {
+    q: "¿Imprimís marcas o personajes de otros?",
+    a: "Solo si tienes los derechos para fabricar esa pieza.",
+  },
+];
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<Base
+  title="Cómo encargar una figura 3D de gran formato | Big3D"
+  description="De la idea o el archivo 3D a una pieza impresa de una sola vez. Revisión, impresión y envío a toda España."
+>
+  <header class="page-intro wrap">
+    <h1>De la idea a una sola pieza.</h1>
+    <p class="lede">
+      No hay tarifa publicada: el precio depende del encargo. El tiempo también. Las dos cosas se dicen
+      al revisar la pieza, no antes.
+    </p>
+  </header>
+
+  <div class="wrap page-body">
+    <ol class="flow">
+      <li>
+        <span class="step-n">01</span>
+        <h2>Idea o archivo 3D</h2>
+        <p>
+          Cuéntanos el uso, el tamaño si ya lo tienes en mente y si existe un modelo 3D. Si solo está la
+          idea, se puede empezar por ahí.
+        </p>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <h2>Revisión</h2>
+        <p>
+          Vemos si el volumen puede imprimirse de una sola vez y qué acabado encaja. La superficie puede
+          quedar como sale de la impresión o tratarse después. Eso se consulta en cada pieza.
+        </p>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <h2>Impresión</h2>
+        <p>Se imprime el volumen completo, sin cortarlo en partes para unirlas después.</p>
+      </li>
+      <li>
+        <span class="step-n">04</span>
+        <h2>Entrega</h2>
+        <p>
+          El envío es a cualquier punto de España. Cómo viaja depende del tamaño; se acuerda al cerrar
+          la pieza. Todavía no publicamos una dirección de taller.
+        </p>
+      </li>
+    </ol>
+
+    <p class="rights">
+      Si la pieza reproduce una marca, un personaje o un diseño ajeno, hace falta tener los derechos
+      para fabricarla.
+    </p>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      {
+        faqs.map((item) => (
+          <article>
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </article>
+        ))
+      }
+    </section>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd).replace(/</g, "\\u003c")} />
+  <CtaBand />
+</Base>

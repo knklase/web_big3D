@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import { business, whatsappUrl } from "../../site.config.mjs";
+---
+
+<Base
+  title="Contacto por WhatsApp | Big3D"
+  description="Escribe a Big3D por WhatsApp al +34 624 21 31 27. Impresión 3D a tamaño real, con envío a toda España."
+>
+  <header class="page-intro wrap">
+    <h1>Cuéntanos qué quieres imprimir.</h1>
+    <p class="lede">
+      La vía de contacto es WhatsApp. Hacemos encargos en toda España.
+    </p>
+  </header>
+
+  <section class="contact-block wrap">
+    <a class="phone" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{business.phoneDisplay}</a>
+    <p>
+      <a class="btn" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+    </p>
+    <h2>Qué conviene contar</h2>
+    <ul>
+      <li>El uso: escaparate, local, hostelería, feria o interior.</li>
+      <li>El tamaño aproximado, si ya lo sabes.</li>
+      <li>Si partes de un archivo 3D o solo de una idea.</li>
+      <li>La ciudad donde hay que entregar la pieza.</li>
+    </ul>
+    <p>
+      No hay horario publicado ni dirección de taller todavía. La respuesta llega por este número.
+    </p>
+  </section>
+</Base>

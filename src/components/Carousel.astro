@@ -1,0 +1,142 @@
+---
+const slides = [
+  {
+    src: "/images/dracula.webp",
+    alt: "Figura 3D de plástico de Drácula a tamaño real en un restaurante, con capas de impresión visibles.",
+    title: "Drácula",
+    text: "En un restaurante: plástico impreso, el conde del libro de Stoker.",
+  },
+  {
+    src: "/images/alicia.webp",
+    alt: "Figura 3D de plástico de Alicia a tamaño real en una librería, con capas de impresión visibles.",
+    title: "Alicia",
+    text: "En una librería: impresión de plástico, la del libro de Carroll.",
+  },
+  {
+    src: "/images/quijote.webp",
+    alt: "Figura 3D de plástico de Don Quijote a tamaño real en una taberna, con capas de impresión visibles.",
+    title: "Don Quijote",
+    text: "En una taberna: una sola pieza de plástico, lanza incluida.",
+  },
+];
+---
+
+<div class="carousel" data-carousel>
+  <div class="carousel-stage">
+    <button class="carousel-btn prev" type="button" aria-label="Imagen anterior">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <div class="carousel-viewport" tabindex="0" aria-roledescription="carrusel">
+      {
+        slides.map((slide, index) => (
+          <article class="carousel-slide" aria-label={`${index + 1} de ${slides.length}`}>
+            <img
+              src={slide.src}
+              width="1152"
+              height="864"
+              alt={slide.alt}
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </article>
+        ))
+      }
+    </div>
+    <button class="carousel-btn next" type="button" aria-label="Imagen siguiente">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M6.5 3.5 12 9l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="carousel-caption">
+    {
+      slides.map((slide, index) => (
+        <div class="carousel-copy" hidden={index !== 0}>
+          <h3>{slide.title}</h3>
+          <p>{slide.text}</p>
+        </div>
+      ))
+    }
+  </div>
+  <div class="carousel-dots" role="tablist" aria-label="Elegir imagen">
+    {
+      slides.map((slide, index) => (
+        <button
+          class="carousel-dot"
+          type="button"
+          role="tab"
+          aria-label={slide.title}
+          aria-selected={index === 0 ? "true" : "false"}
+        />
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  function initCarousels() {
+    document.querySelectorAll("[data-carousel]").forEach((root) => {
+      if (!(root instanceof HTMLElement) || root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const viewport = root.querySelector(".carousel-viewport");
+      const slides = [...root.querySelectorAll(".carousel-slide")];
+      const copies = [...root.querySelectorAll(".carousel-copy")];
+      const dots = [...root.querySelectorAll(".carousel-dot")];
+      const prev = root.querySelector(".prev");
+      const next = root.querySelector(".next");
+      if (!(viewport instanceof HTMLElement) || slides.length === 0) return;
+
+      let index = 0;
+
+      const render = (nextIndex) => {
+        index = (nextIndex + slides.length) % slides.length;
+        copies.forEach((copy, i) => {
+          copy.hidden = i !== index;
+        });
+        dots.forEach((dot, i) => {
+          dot.setAttribute("aria-selected", i === index ? "true" : "false");
+        });
+      };
+
+      const go = (nextIndex) => {
+        const target = (nextIndex + slides.length) % slides.length;
+        viewport.scrollTo({
+          left: target * viewport.clientWidth,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+        render(target);
+      };
+
+      prev?.addEventListener("click", () => go(index - 1));
+      next?.addEventListener("click", () => go(index + 1));
+      dots.forEach((dot, i) => dot.addEventListener("click", () => go(i)));
+
+      viewport.addEventListener(
+        "scroll",
+        () => {
+          const current = Math.round(viewport.scrollLeft / viewport.clientWidth);
+          if (current !== index) render(current);
+        },
+        { passive: true },
+      );
+
+      viewport.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          go(index + 1);
+        }
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          go(index - 1);
+        }
+      });
+    });
+  }
+
+  initCarousels();
+  document.addEventListener("astro:page-load", initCarousels);
+</script>

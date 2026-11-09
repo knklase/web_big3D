@@ -1,0 +1,175 @@
+---
+import Base from "../layouts/Base.astro";
+import Carousel from "../components/Carousel.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { whatsappUrl } from "../../site.config.mjs";
+---
+
+<Base
+  title="Impresión 3D a tamaño real en España | Big3D"
+  description="Figuras y piezas de gran formato impresas en 3D de una sola pieza. Para escaparates y negocios en toda España."
+>
+  <section class="hero wrap">
+    <h1>Figuras a tamaño real. De una sola pieza.</h1>
+    <p class="lede">
+      Imprimimos en 3D volúmenes de gran formato, enteros, para escaparates y negocios de toda España.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+      <a class="text-link" href="/piezas/">Ver las piezas</a>
+    </div>
+  </section>
+
+  <div class="hero-media wrap">
+    <figure class="frame">
+      <img
+        src="/images/hero.webp"
+        width="1280"
+        height="720"
+        alt="Figura 3D de plástico de Sherlock Holmes a tamaño real en un escaparate, con capas de impresión visibles."
+        fetchpriority="high"
+        decoding="async"
+      />
+      <figcaption>Ejemplo visual de Sherlock Holmes, personaje de dominio público. No es un trabajo realizado.</figcaption>
+    </figure>
+  </div>
+
+  <section class="statement wrap">
+    <h2>Sale entera, de una sola impresión.</h2>
+    <p>
+      La pieza se imprime de una vez. No se parte en bloques para pegarlos luego, y la silueta no lleva
+      costuras de montaje. Eso es lo que se ve desde la calle.
+    </p>
+  </section>
+
+  <section class="wrap points" aria-label="Para qué sirve">
+    <article>
+      <h3>Escaparate</h3>
+      <p>Un volumen a escala de las personas, detrás del cristal, que se entiende sin leer un cartel.</p>
+    </article>
+    <article>
+      <h3>Local</h3>
+      <p>La mascota del negocio, el producto a lo grande o una forma hecha para ese espacio.</p>
+    </article>
+    <article>
+      <h3>En toda España</h3>
+      <p>La pieza se envía a cualquier punto del país.</p>
+    </article>
+  </section>
+
+  <section class="wrap">
+    <div class="steps-head">
+      <h2>Personajes que ya son de todos.</h2>
+      <p class="section-intro">
+        Sherlock Holmes, Drácula, Alicia y Don Quijote salen de libros que ya son de dominio público:
+        se pueden imprimir. Si el personaje es de una película o de una marca que sigue teniendo
+        derechos, solo se fabrica cuando el cliente los tiene.
+      </p>
+    </div>
+    <Carousel />
+  </section>
+
+  <section class="wrap sculpture">
+    <div class="steps-head">
+      <h2>La escultura, de una sola pieza.</h2>
+      <p class="section-intro">
+        Una forma para el hall de un hotel o una sala. Ocupa el sitio de verdad y no hace falta montarla.
+      </p>
+    </div>
+    <figure class="frame">
+      <img
+        src="/images/escultura.webp"
+        width="1152"
+        height="864"
+        alt="Escultura abstracta de plástico impresa en 3D en el hall de un hotel, con capas visibles."
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>Ejemplo visual. Hall de hotel. No es un trabajo realizado.</figcaption>
+    </figure>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <article class="split">
+        <div class="split-copy">
+          <p class="kicker">Figura</p>
+          <h2>El tamaño es el mensaje.</h2>
+          <p>
+            Una figura a la altura de quien pasa. En una tienda se ve entera, y de cerca se entiende que es
+            una sola pieza.
+          </p>
+          <a class="text-link" href="/piezas/">Tipos de pieza</a>
+        </div>
+        <figure>
+          <img
+            src="/images/figura.webp"
+            width="1152"
+            height="864"
+            alt="Figura humana de plástico impresa en 3D a tamaño real en una boutique, con capas visibles."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Ejemplo visual. Boutique.</figcaption>
+        </figure>
+      </article>
+      <article class="split">
+        <div class="split-copy">
+          <p class="kicker">Para un negocio</p>
+          <h2>Hecha para ese sitio.</h2>
+          <p>
+            Cada encargo parte de una idea o de un archivo 3D. El precio se calcula sobre esa pieza.
+          </p>
+          <a class="text-link" href="/proceso/">Cómo encargarla</a>
+        </div>
+        <figure>
+          <img
+            src="/images/mascota.webp"
+            width="1152"
+            height="864"
+            alt="Mascota de zorro en plástico impreso en 3D, a tamaño real, dentro de una tienda."
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>Ejemplo visual. Comercio.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="steps-head">
+      <h2>Cuatro pasos.</h2>
+      <p class="section-intro">
+        El presupuesto sale de la pieza concreta. El recorrido, en cambio, es siempre el mismo.
+      </p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-n">01</span>
+        <h3>Idea o archivo</h3>
+        <p>El uso, el tamaño si ya lo tienes y, si existe, el modelo 3D.</p>
+      </li>
+      <li>
+        <span class="step-n">02</span>
+        <h3>Revisión</h3>
+        <p>Vemos si cabe en una sola impresión y qué acabado tiene sentido.</p>
+      </li>
+      <li>
+        <span class="step-n">03</span>
+        <h3>Impresión</h3>
+        <p>El volumen completo, de una vez, sin trocearlo para unirlo después.</p>
+      </li>
+      <li>
+        <span class="step-n">04</span>
+        <h3>Entrega</h3>
+        <p>Envío a cualquier punto de España.</p>
+      </li>
+    </ol>
+    <p class="steps-more">
+      <a class="text-link" href="/proceso/">Ver el proceso</a>
+    </p>
+  </section>
+
+  <CtaBand />
+</Base>

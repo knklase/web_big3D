@@ -1,0 +1,45 @@
+---
+import { whatsappUrl } from "../../site.config.mjs";
+
+const path = Astro.url.pathname;
+const links = [
+  { href: "/piezas/", label: "Piezas" },
+  { href: "/usos/", label: "Usos" },
+  { href: "/proceso/", label: "Proceso" },
+  { href: "/contacto/", label: "Contacto" },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="brand" href="/" aria-label="Big3D, inicio">Big<span>3D</span></a>
+    <nav class="nav-desktop" aria-label="Secciones">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={path === link.href ? "page" : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="btn btn-small header-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+      WhatsApp
+    </a>
+    <details class="menu">
+      <summary>
+        <span class="sr">Menú</span>
+        <span class="burger" aria-hidden="true"></span>
+      </summary>
+      <nav class="menu-panel" aria-label="Secciones">
+        {
+          links.map((link) => (
+            <a href={link.href} aria-current={path === link.href ? "page" : undefined}>
+              {link.label}
+            </a>
+          ))
+        }
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+    </details>
+  </div>
+</header>

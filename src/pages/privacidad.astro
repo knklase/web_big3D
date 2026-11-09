@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import { business, whatsappUrl } from "../../site.config.mjs";
+---
+
+<Base
+  title="Privacidad | Big3D"
+  description="Privacidad de la web de Big3D. No usa formularios, analítica ni cookies. El contacto es por WhatsApp."
+>
+  <header class="page-intro wrap">
+    <h1>Privacidad</h1>
+  </header>
+  <article class="prose wrap">
+    <h2>Responsable</h2>
+    <p>
+      {business.name}, España. El NIF y la dirección postal están pendientes de alta y no
+      se publican todavía. Contacto:
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{business.phoneDisplay}</a>
+      por WhatsApp.
+    </p>
+    <h2>Qué datos recoge esta web</h2>
+    <p>
+      Esta web no tiene formularios, cuentas, analítica ni boletines. No pide nombre, correo ni teléfono
+      dentro de la página. No se ceden datos desde el sitio porque el sitio no los recoge.
+    </p>
+    <p>
+      Cuando la web esté publicada en un alojamiento, ese proveedor puede guardar registros técnicos de
+      acceso —por ejemplo la dirección IP, la fecha y la página pedida— para que el servidor funcione y
+      para su seguridad. Big3D no usa esos registros para hacer perfiles.
+    </p>
+    <h2>Cookies</h2>
+    <p>
+      La web no instala cookies propias ni de terceros. No hay banner porque no hay cookies que aceptar.
+    </p>
+    <h2>WhatsApp</h2>
+    <p>
+      Si escribes al número de Big3D, la conversación la gestiona WhatsApp. Los datos de ese chat se
+      tratan según su política:
+      <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer">
+        política de privacidad de WhatsApp para el Espacio Económico Europeo
+      </a>.
+    </p>
+    <h2>Derechos</h2>
+    <p>
+      Puedes pedir acceso, rectificación, supresión, oposición y limitación de los datos que hayas enviado
+      por WhatsApp escribiendo a ese mismo número. También puedes reclamar ante la Agencia Española de
+      Protección de Datos (aepd.es) si consideras que el tratamiento no es correcto.
+    </p>
+    <h2>Decisiones automatizadas</h2>
+    <p>No hay decisiones automatizadas ni elaboración de perfiles en esta web.</p>
+  </article>
+</Base>

@@ -1,0 +1,31 @@
+---
+import { business, whatsappUrl } from "../../site.config.mjs";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="footer-brand" href="/">Big<span>3D</span></a>
+      <p>
+        Impresión 3D a tamaño real, de una sola pieza. Envío a toda España.
+      </p>
+    </div>
+    <nav aria-label="Plan del sitio">
+      <a href="/piezas/">Piezas</a>
+      <a href="/usos/">Usos</a>
+      <a href="/proceso/">Proceso</a>
+      <a href="/contacto/">Contacto</a>
+    </nav>
+    <div>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{business.phoneDisplay}</a>
+      <a href="/aviso-legal/">Aviso legal</a>
+      <a href="/privacidad/">Privacidad</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="legal-note">
+      Las fotografías son ejemplos visuales del tipo de pieza. No son encargos realizados.
+      © {new Date().getFullYear()} Big3D.
+    </p>
+  </div>
+</footer>

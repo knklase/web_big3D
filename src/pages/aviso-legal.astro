@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import { business, whatsappUrl } from "../../site.config.mjs";
+---
+
+<Base
+  title="Aviso legal | Big3D"
+  description="Aviso legal de Big3D, impresión 3D de gran formato en España. Contacto por WhatsApp."
+>
+  <header class="page-intro wrap">
+    <h1>Aviso legal</h1>
+  </header>
+  <article class="prose wrap">
+    <h2>Titular</h2>
+    <p>
+      Este sitio presenta a {business.name}, actividad de impresión 3D de gran formato en España. La
+      razón social, el NIF y el domicilio todavía no están
+      publicados: se añadirán cuando la empresa esté dada de alta. Hasta entonces no se inventan en esta
+      página.
+    </p>
+    <h2>Contacto</h2>
+    <p>
+      WhatsApp:
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{business.phoneDisplay}</a>.
+    </p>
+    <h2>Objeto</h2>
+    <p>
+      La web informa del servicio de impresión 3D a tamaño real, en una sola pieza, para escaparates y
+      negocios, con envío a toda España. No es una tienda ni publica precios.
+    </p>
+    <h2>Imágenes</h2>
+    <p>
+      Las fotografías son ejemplos visuales del tipo de pieza que se puede encargar. No son encargos
+      realizados por Big3D ni fotos de clientes.
+    </p>
+    <h2>Propiedad intelectual</h2>
+    <p>
+      Los textos de este sitio pertenecen a Big3D. No está permitido copiarlos para presentar otro
+      servicio como si fuera este. Las marcas y personajes de terceros que un cliente quiera reproducir
+      solo se fabrican si ese cliente tiene los derechos.
+    </p>
+    <h2>Enlaces</h2>
+    <p>
+      El botón de WhatsApp abre un servicio de Meta. A partir de ese clic se aplican las condiciones y la
+      privacidad de WhatsApp, no las de esta web.
+    </p>
+    <h2>Legislación</h2>
+    <p>La información se ofrece conforme a la normativa española aplicable a los servicios de la sociedad de la información.</p>
+  </article>
+</Base>
